@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Recommendation System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 50px;
+        }
+        input[type="text"] {
+            padding: 10px;
+            width: 300px;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .poster {
+            margin-top: 20px;
+        }
+        .recommendations {
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .recommendation-card {
+            text-align: center;
+            width: 150px;
+        }
+        .recommendation-card img {
+            width: 100%;
+            height: auto;
+            border-radius: 5px;
+        }
+        .error {
+            color: red;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Movie Recommendation System</h1>
+    <form method="POST">
+        <input type="text" name="movie_name" placeholder="Enter movie name" required>
+        <button type="submit">Fetch Poster & Recommendations</button>
+    </form>
+
+    {% if movie_poster %}
+    <div class="poster">
+        <img src="{{ movie_poster }}" alt="Movie Poster" width="300">
+    </div>
+    {% endif %}
+
+    {% if recommendations and not error %}
+    <h1>Recommendations</h1>
+    <div class="recommendations">
+        {% for rec in recommendations %}
+        <div class="recommendation-card">
+            {% if rec.poster %}
+            <img src="{{ rec.poster }}" alt="Poster of {{ rec.title }}">
+            {% else %}
+            <img src="https://via.placeholder.com/150?text=No+Image" alt="No Poster Available">
+            {% endif %}
+            <p>{{ rec.title }}</p>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if error %}
+    <div class="error">{{ error }}</div>
+    {% endif %}
+</body>
+</html>
